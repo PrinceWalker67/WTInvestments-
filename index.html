@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<!--
+  DOCTYPE tells the browser this is a modern HTML5 document.
+  Without this, browsers might render the page in "quirks mode"
+  which can cause layout issues.
+-->
+<html lang="en">
+<!--
+  The <html> tag is the root container for everything on the page.
+  lang="en" tells search engines and screen readers the page is in English.
+-->
+
+<head>
+  <!--
+    The <head> section is invisible to visitors — it's where we put
+    settings, links to stylesheets, fonts, and metadata (info about the page).
+  -->
+
+  <!-- Tells the browser to use the UTF-8 character set, which supports
+       emojis, accented letters, and symbols from most languages. -->
+  <meta charset="UTF-8">
+
+  <!-- Makes the page responsive on phones and tablets.
+       Without this, mobile browsers zoom out and show a tiny desktop view.
+       "width=device-width" uses the screen's actual width.
+       "initial-scale=1.0" means don't zoom in or out by default. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- The text that appears on the browser tab -->
+  <title>Walker Thompson Investments Limited</title>
+
+  <!-- Load two custom fonts from Google Fonts (a free font service).
+       "Cormorant Garamond" is used for elegant headings.
+       "DM Sans" is used for clean, readable body text.
+       wght@300;400;500 loads different thickness (weight) versions of the font. -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Link to our external CSS file where all the visual styling lives.
+       The browser reads this file to know how everything should look. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!--
+    The <body> contains everything the visitor actually sees.
+    All the sections, text, images, and buttons go inside here.
+  -->
+
+  <!-- ============================================================
+       NAVIGATION BAR
+       The sticky menu at the top of the page.
+       "fixed" positioning (set in CSS) keeps it visible as you scroll.
+  ============================================================ -->
+  <nav>
+
+    <!-- Logo area: the circular "WT" badge + company name -->
+    <div class="logo">
+      <!-- The circular gold badge with initials -->
+      <div class="logo-mark">WT</div>
+
+      <!-- Company name text. The <span> inside creates the smaller
+           subtitle line underneath "Walker Thompson" -->
+      <div class="logo-text">Walker Thompson
+        <span>Investments Limited</span>
+      </div>
+    </div>
+
+    <!-- Navigation links. These are an unordered list (<ul>) of
+         list items (<li>), each containing an anchor tag (<a>).
+         href="#about" scrolls smoothly to the element with id="about" -->
+    <ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#governance">Governance</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       The large full-screen banner at the top of the page.
+       id="hero" lets the CSS and JS target this specific section.
+  ============================================================ -->
+  <section id="hero">
+
+    <!-- Decorative background: a dark gradient with subtle gold glows.
+         This is a purely visual empty <div> — it has no text content.
+         All its appearance is controlled in styles.css -->
+    <div class="hero-bg"></div>
+
+    <!-- A faint grid pattern layered on top of the background.
+         Creates a subtle geometric texture. Also purely decorative. -->
+    <div class="hero-grid"></div>
+
+    <!-- The actual text content of the hero -->
+    <div class="hero-content">
+
+      <!-- Small text above the main heading — called an "eyebrow" in design.
+           &middot; is an HTML entity (a special character code) for a · dot -->
+      <p class="hero-eyebrow">Established 2008 &middot; London</p>
+
+      <!-- The main heading. <br> forces a line break at that point.
+           <em> is normally for italic text, but here we're using CSS
+           to make it display in gold colour instead. &amp; = & symbol -->
+      <h1>Investing with<br><em>Purpose</em> &amp;<br>Precision</h1>
+
+      <!-- A short paragraph describing the company -->
+      <p class="hero-desc">Walker Thompson Investments Limited is a multi-disciplinary investment firm guided by long-term value creation, responsible governance, and strategic philanthropy.</p>
+
+      <!-- Two call-to-action buttons. These are actually <a> anchor tags
+           styled to look like buttons. btn-primary = gold filled button,
+           btn-outline = transparent button with a border. -->
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#about" class="btn-outline">Learn More</a>
+      </div>
+
+    </div>
+
+    <!-- Three key statistics shown in the bottom-right of the hero -->
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">$2.4B</div>
+        <div class="stat-label">Assets Managed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">16+</div>
+        <div class="stat-label">Years Active</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">38</div>
+        <div class="stat-label">Portfolio Companies</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- A thin horizontal line to visually separate sections.
+       Styled in CSS to use the gold-tinted border colour. -->
+  <hr class="divider">
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+       Two-column layout: text on the left, decorative cards on the right.
+       The "reveal" class is used by JavaScript to animate elements
+       into view as the user scrolls down to them.
+  ============================================================ -->
+  <section id="about">
+    <div class="about-inner">
+
+      <!-- LEFT COLUMN: text content -->
+      <div class="about-text reveal">
+        <!-- Small uppercase label above the heading -->
+        <p class="section-label">About Us</p>
+        <h2>A Legacy of Intelligent Capital</h2>
+        <p>Founded on the principle that capital, when deployed thoughtfully, can generate enduring value for investors, communities, and society alike. We bring rigorous analytical discipline to every decision we make.</p>
+        <p>Our approach combines deep sector expertise with a forward-looking perspective on global markets. We partner with exceptional management teams and provide more than just financial backing &mdash; we contribute strategic insight and a network built over decades.</p>
+        <!-- &mdash; is the HTML entity for an em dash — -->
+        <br>
+        <a href="#contact" class="btn-outline">Explore Our Approach</a>
+      </div>
+
+      <!-- RIGHT COLUMN: two overlapping decorative info cards -->
+      <div class="about-visual reveal">
+
+        <!-- Card 1 (positioned top-left, behind card 2)
+             &#128202; is the HTML entity code for the 📊 bar chart emoji -->
+        <div class="about-card c1">
+          <div class="about-card-icon">&#128202;</div>
+          <h3>Data-Driven Decisions</h3>
+          <p>Every investment thesis is grounded in quantitative rigour and qualitative insight, ensuring robust and resilient outcomes for our stakeholders.</p>
+        </div>
+
+        <!-- Card 2 (positioned bottom-right, in front of card 1)
+             &#127757; = 🌍 globe emoji -->
+        <div class="about-card c2">
+          <div class="about-card-icon">&#127757;</div>
+          <h3>Global Perspective</h3>
+          <p>Operating across markets in Europe, North America, and emerging economies, we bring truly international breadth to our portfolio.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+
+  <!-- ============================================================
+       TEAM SECTION
+       A responsive grid of team member cards.
+  ============================================================ -->
+  <section id="team">
+
+    <!-- Section heading — wrapped in a div so the "reveal" animation
+         applies to the heading as a whole unit -->
+    <div class="reveal">
+      <p class="section-label">Our Team</p>
+      <h2>Leadership &amp; Expertise</h2>
+    </div>
+
+    <!-- The grid container — CSS automatically arranges the cards
+         into columns based on available screen width -->
+    <div class="team-grid">
+
+      <!-- Each team card has an avatar icon, name, title, and bio.
+           "transition-delay" staggers the animation so each card
+           fades in slightly after the one before it — creates a
+           cascading effect rather than all appearing at once. -->
+
+      <div class="team-card reveal">
+        <!-- &#128100; = 👤 person silhouette emoji -->
+        <div class="team-avatar">&#128100;</div>
+        <div class="team-info">
+          <h3>Romain Walker</h3>
+          <p class="team-title">CEO &amp; Co-Founder</p>
+          <p>A seasoned investment strategist with over 20 years of experience across private equity and public markets, Romain leads the firm's overall vision and capital allocation strategy.</p>
+        </div>
+      </div>
+
+      <!-- style="transition-delay:0.1s" means this card waits 0.1 seconds
+           before starting its fade-in animation -->
+      <div class="team-card reveal" style="transition-delay:0.1s">
+        <div class="team-avatar">&#128100;</div>
+        <div class="team-info">
+          <h3>Salita Thompson</h3>
+          <p class="team-title">COO &amp; Co-Founder</p>
+          <p>Salita oversees operations, governance frameworks, and the firm's philanthropic initiatives, bringing precision and purpose to everything Walker Thompson undertakes.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal" style="transition-delay:0.2s">
+        <div class="team-avatar">&#128100;</div>
+        <div class="team-info">
+          <h3>James Okafor</h3>
+          <p class="team-title">Chief Investment Officer</p>
+          <p>James leads portfolio construction and risk management with a sharp focus on sustainable returns. His background spans hedge funds and institutional asset management.</p>
+        </div>
+      </div>
+
+      <div class="team-card reveal" style="transition-delay:0.3s">
+        <div class="team-avatar">&#128100;</div>
+        <div class="team-info">
+          <h3>Elena Marchetti</h3>
+          <p class="team-title">Head of Strategy</p>
+          <p>Elena drives corporate strategy and new market initiatives, with particular expertise in venture capital and technology sector investments across Europe and the US.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+
+  <!-- ============================================================
+       GOVERNANCE SECTION
+       A pull quote and two text columns about company governance.
+  ============================================================ -->
+  <section id="governance">
+
+    <div class="reveal">
+      <p class="section-label">Governance &amp; Strategy</p>
+      <h2>Principled by Design</h2>
+    </div>
+
+    <!-- A large highlighted quote block with a gold left border.
+         The decorative large quote mark (") is added via CSS,
+         not in the HTML — it's a "pseudo-element" (::before). -->
+    <div class="governance-quote reveal">
+      <p>"We believe that long-term value creation is inseparable from integrity, transparency, and a steadfast commitment to our stakeholders &mdash; investors, partners, and the communities we serve."</p>
+    </div>
+
+    <!-- Re-using the "about-inner" class here gives us the same
+         two-column grid layout without writing new CSS.
+         style="gap:3rem" overrides the default column gap inline. -->
+    <div class="about-inner reveal" style="gap:3rem">
+      <div>
+        <!-- Inline styles are applied directly on the element.
+             It's generally better practice to use CSS classes,
+             but inline styles are fine for one-off tweaks.
+             var(--white) references the CSS variable defined in styles.css -->
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--white);margin-bottom:0.8rem">Our Governance Framework</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.8">Walker Thompson operates under a rigorous governance model with independent oversight, transparent reporting cycles, and clearly defined accountability structures at every level of the organisation.</p>
+      </div>
+      <div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--white);margin-bottom:0.8rem">Strategic Priorities</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.8">Our five-year strategic plan is focused on expanding into high-growth emerging markets, deepening our charitable portfolio, and delivering consistent above-benchmark returns to our limited partners.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="divider">
+
+
+  <!-- ============================================================
+       FOCUS AREAS SECTION
+       Three equal-width columns showing the firm's key areas.
+  ============================================================ -->
+  <section id="focus">
+
+    <div class="reveal">
+      <p class="section-label">Our Focus Areas</p>
+      <h2>Where We Deploy Capital</h2>
+    </div>
+
+    <!-- Three-column grid. CSS uses "grid-template-columns: repeat(3, 1fr)"
+         to make each column take up an equal one-third of the width. -->
+    <div class="focus-grid reveal">
+
+      <!-- Each focus card has an icon, heading, and bullet list -->
+      <div class="focus-card">
+        <!-- &#128200; = 📈 chart emoji -->
+        <div class="focus-icon">&#128200;</div>
+        <h3>Strategy</h3>
+        <!-- An unordered list (<ul>) creates bullet points.
+             The bullet styling (gold dashes) is handled in CSS. -->
+        <ul>
+          <li>Investment strategies</li>
+          <li>Risk management</li>
+          <li>Portfolio optimisation</li>
+          <li>Market research</li>
+        </ul>
+      </div>
+
+      <div class="focus-card">
+        <!-- &#129309; = 🤝 handshake emoji -->
+        <div class="focus-icon">&#129309;</div>
+        <h3>Charity</h3>
+        <ul>
+          <li>Homeless support</li>
+          <li>Education fund</li>
+          <li>Other assistance</li>
+          <li>Community grants</li>
+        </ul>
+      </div>
+
+      <div class="focus-card">
+        <!-- &#128188; = 💼 briefcase emoji -->
+        <div class="focus-icon">&#128188;</div>
+        <h3>Other Business Ventures</h3>
+        <ul>
+          <li>Venture capital</li>
+          <li>Transportation</li>
+          <li>Real estate</li>
+          <li>Technology</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+
+  <!-- ============================================================
+       CONTACT SECTION
+       Two columns: contact details on left, message form on right.
+  ============================================================ -->
+  <section id="contact">
+
+    <div class="reveal">
+      <p class="section-label">Contact</p>
+      <h2>Let's Begin a Conversation</h2>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- LEFT COLUMN: contact information -->
+      <div class="contact-info reveal">
+        <h3>Reach Us Directly</h3>
+
+        <div class="contact-items">
+
+          <!-- Each contact item has an icon and text side by side -->
+          <div class="contact-item">
+            <!-- &#128222; = 📞 phone emoji -->
+            <div class="contact-item-icon">&#128222;</div>
+            <div class="contact-item-text">
+              <!-- <strong> makes text bold -->
+              <strong>Phone</strong>
+              (123) 456-7890
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <!-- &#9993; = ✉ envelope emoji -->
+            <div class="contact-item-icon">&#9993;</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              info@walkerthompson.com<br>
+              will@contact.thompson.com
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <!-- &#128205; = 📍 map pin emoji -->
+            <div class="contact-item-icon">&#128205;</div>
+            <div class="contact-item-text">
+              <strong>Address</strong>
+              123 Business St,<br>City, State, 12345
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: the contact form -->
+      <!-- transition-delay staggers this column's reveal animation -->
+      <div class="reveal" style="transition-delay:0.15s">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--white);margin-bottom:2rem">Send Us a Message</h3>
+
+        <!-- The <form> element groups all the input fields together.
+             onsubmit="handleSubmit(event)" calls our JavaScript function
+             when the user clicks "Send Message". -->
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+
+          <!-- Each form-group pairs a label with its input field.
+               Labels tell users what to type in each field. -->
+          <div class="form-group">
+            <label>Name</label>
+            <!-- type="text" = a single line text input
+                 placeholder = the grey hint text inside the field
+                 required = the browser won't submit the form if this is empty -->
+            <input type="text" placeholder="Your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <!-- type="email" = the browser validates it looks like an email address -->
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <!-- <textarea> is a multi-line text input.
+                 rows="5" sets its default height to 5 lines tall. -->
+            <textarea rows="5" placeholder="How can we help you?" required></textarea>
+          </div>
+
+          <!-- type="submit" makes this button trigger the form's onsubmit event -->
+          <button type="submit" class="btn-primary">Send Message</button>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       The bottom bar of the page with copyright and nav links.
+  ============================================================ -->
+  <footer>
+    <!-- &copy; is the HTML entity for the © copyright symbol -->
+    <p class="footer-copy">&copy; 2024 Walker Thompson Investments Limited. All rights reserved.</p>
+
+    <!-- Quick navigation links repeated in the footer -->
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#team">Team</a>
+      <a href="#governance">Governance</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+
+  <!-- Load our JavaScript file at the very END of the body.
+       Placing it here (rather than in <head>) ensures all the HTML
+       elements above have fully loaded before the JS tries to interact
+       with them. If we put it in <head>, the JS would run before the
+       page elements exist, causing errors. -->
+  <script src="script.js"></script>
+
+</body>
+</html>

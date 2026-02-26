@@ -1,0 +1,869 @@
+/*
+  ================================================================
+  STYLES.CSS — Walker Thompson Investments Limited
+  ================================================================
+  This file controls how every element on the page LOOKS.
+  HTML gives the page structure and content.
+  CSS gives it colour, spacing, fonts, layout, and animations.
+
+  HOW CSS WORKS:
+  A CSS rule looks like this:
+
+    selector {
+      property: value;
+    }
+
+  The "selector" targets which HTML element(s) to style.
+  The "property" is what you want to change (e.g. color, font-size).
+  The "value" is what you want it to be (e.g. red, 16px).
+================================================================
+*/
+
+
+/* ================================================================
+   CSS VARIABLES (Custom Properties)
+   ================================================================
+   Variables let us define colours and values once, then reuse them
+   everywhere. If we want to change the gold colour sitewide, we
+   only need to update it here — not in hundreds of places.
+
+   :root targets the top-level element of the page (the <html> tag),
+   making these variables available everywhere in the stylesheet.
+   Variables start with -- and are used with var(--name).
+================================================================ */
+:root {
+  --navy: #0a1628;          /* Very dark blue — main background colour */
+  --deep: #111e35;          /* Slightly lighter dark blue — alternate section bg */
+  --gold: #c9a84c;          /* The signature gold accent colour */
+  --gold-light: #e4c97e;    /* Lighter gold — used on hover states */
+  --cream: #f5f0e8;         /* Warm off-white — main text colour */
+  --white: #ffffff;         /* Pure white — used for headings */
+  --text-muted: #8a9bb5;    /* Muted blue-grey — used for body/secondary text */
+  --border: rgba(201,168,76,0.2); /* Semi-transparent gold — subtle borders
+                                      rgba(red, green, blue, alpha/opacity) */
+}
+
+
+/* ================================================================
+   GLOBAL RESET & BASE STYLES
+   ================================================================
+   Browsers apply their own default styles to elements (margins,
+   padding, etc.) which can cause inconsistencies. We reset these
+   first so we have a clean, predictable starting point.
+================================================================ */
+
+/* The * selector targets EVERY element on the page.
+   ::before and ::after target CSS-generated decorative content. */
+*, *::before, *::after {
+  box-sizing: border-box; /* Makes width/height include padding & borders,
+                              which is much more intuitive to work with */
+  margin: 0;              /* Remove default margins from all elements */
+  padding: 0;             /* Remove default padding from all elements */
+}
+
+html {
+  scroll-behavior: smooth; /* Makes clicking anchor links (#about, #team etc.)
+                               scroll smoothly instead of jumping instantly */
+}
+
+body {
+  font-family: 'DM Sans', sans-serif; /* Our chosen body font (loaded from Google Fonts).
+                                          'sans-serif' is the fallback if the font fails to load */
+  background: var(--navy);            /* Dark navy background for the whole page */
+  color: var(--cream);                /* Default text colour — warm off-white */
+  overflow-x: hidden;                 /* Prevents horizontal scrollbars from appearing
+                                          if any element accidentally overflows the page width */
+}
+
+
+/* ================================================================
+   NAVIGATION BAR
+================================================================ */
+
+nav {
+  position: fixed;       /* Stays in place as the user scrolls — doesn't move */
+  top: 0;                /* Pinned to the top of the viewport */
+  left: 0;
+  right: 0;              /* Stretches the full width of the screen */
+  z-index: 100;          /* Sits on top of everything else. z-index is like layers —
+                             higher number = closer to the viewer */
+  display: flex;                        /* Flexbox: arranges children in a row */
+  align-items: center;                  /* Vertically centres the logo and links */
+  justify-content: space-between;       /* Pushes logo to the left, links to the right */
+  padding: 1.2rem 5vw;                  /* 1.2rem top/bottom, 5vw left/right.
+                                            vw = viewport width (5% of screen width) */
+  background: rgba(10,22,40,0.85);      /* Semi-transparent dark background
+                                            so content behind is slightly visible */
+  backdrop-filter: blur(18px);          /* Blurs whatever is behind the navbar —
+                                            creates a modern "frosted glass" effect */
+  border-bottom: 1px solid var(--border); /* Thin gold-tinted line along the bottom */
+  transition: background 0.3s;          /* Smooth colour change when JS updates
+                                            the background on scroll */
+}
+
+/* The logo container — holds the circle badge and company name side by side */
+.logo {
+  display: flex;       /* Arranges children (badge + text) in a row */
+  align-items: center; /* Vertically centres them */
+  gap: 0.9rem;         /* Space between the badge and the text */
+}
+
+/* The circular "WT" monogram badge */
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--gold);             /* Gold ring around the circle */
+  border-radius: 50%;                        /* 50% border-radius makes it a perfect circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;                   /* Centre the "WT" text inside the circle */
+  font-family: 'Cormorant Garamond', serif;  /* Elegant serif font for the initials */
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gold);
+  flex-shrink: 0;                            /* Prevents the badge from shrinking
+                                                if the screen is narrow */
+}
+
+/* Company name text next to the badge */
+.logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.08em; /* Adds slight spacing between letters — looks more refined */
+  color: var(--white);
+  line-height: 1.2;        /* Controls space between lines of text */
+}
+
+/* The subtitle "Investments Limited" inside the logo text */
+.logo-text span {
+  display: block;          /* Makes it appear on its own line below "Walker Thompson" */
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;  /* Wide letter-spacing = uppercase label style */
+  color: var(--gold);
+  text-transform: uppercase; /* Converts text to ALL CAPS automatically */
+}
+
+/* The <ul> (unordered list) holding the nav links */
+nav ul {
+  list-style: none; /* Removes the default bullet points from the list */
+  display: flex;    /* Puts the list items in a horizontal row */
+  gap: 2.5rem;      /* Space between each nav link */
+}
+
+/* Each nav link (<a> tag) */
+nav ul a {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;     /* Removes the default underline from links */
+  transition: color 0.2s;    /* Smooth colour change on hover (0.2 seconds) */
+  position: relative;        /* Needed so the ::after underline can be positioned
+                                 relative to this element */
+}
+
+/* This creates the animated gold underline that slides in on hover.
+   ::after is a "pseudo-element" — CSS creates it without any HTML.
+   It's an invisible line that becomes visible when you hover. */
+nav ul a::after {
+  content: '';           /* Required for pseudo-elements — can be empty */
+  position: absolute;
+  bottom: -4px;          /* Sits 4px below the link text */
+  left: 0;
+  right: 0;
+  height: 1px;           /* The underline is 1px tall */
+  background: var(--gold);
+  transform: scaleX(0);  /* Starts with zero width (invisible) */
+  transition: transform 0.3s; /* Animates the width change over 0.3 seconds */
+}
+
+/* When hovering over a nav link, change its colour to gold */
+nav ul a:hover { color: var(--gold); }
+
+/* When hovering, expand the underline to full width (scaleX 1 = 100%) */
+nav ul a:hover::after { transform: scaleX(1); }
+
+
+/* ================================================================
+   HERO SECTION
+================================================================ */
+
+#hero {
+  min-height: 100vh;  /* At least as tall as the full screen height.
+                          vh = viewport height (100vh = 100% of screen height) */
+  display: flex;
+  align-items: center; /* Vertically centres the hero content */
+  position: relative;  /* Needed so the absolutely-positioned background layers
+                           stay inside this section */
+  overflow: hidden;    /* Clips anything that extends beyond the section boundaries */
+  padding: 0 5vw;      /* Horizontal padding to stop content touching screen edges */
+}
+
+/* The gradient background layer.
+   inset: 0 is shorthand for top:0, right:0, bottom:0, left:0 — fills the whole section.
+   Multiple gradients are layered: gold glows on top of a dark diagonal gradient. */
+.hero-bg {
+  position: absolute;
+  inset: 0; /* Fills the entire hero section */
+  background:
+    /* Semi-transparent gold glow on the right side */
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+    /* Subtle gold glow in the bottom-left */
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+    /* Dark diagonal background gradient */
+    linear-gradient(135deg, #0a1628 0%, #111e35 50%, #0d1a2e 100%);
+}
+
+/* A subtle grid pattern layered over the background.
+   Created using two sets of thin lines — one horizontal, one vertical.
+   The mask-image fades the grid out towards the edges (vignette effect). */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),  /* Horizontal lines */
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px); /* Vertical lines */
+  background-size: 60px 60px; /* Each grid cell is 60x60px */
+  /* Fades the grid from visible in the centre to invisible at the edges */
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+}
+
+/* The text content sits above the background layers (z-index: 2) */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px; /* Prevents text from stretching too wide on large screens */
+}
+
+/* Small label above the main heading */
+.hero-eyebrow {
+  display: inline-flex; /* Makes it behave like inline content but with flex layout */
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.8rem;
+  /* Entrance animation: starts invisible and 24px below, floats up to normal position */
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards; /* name duration delay fill-mode */
+  /* 'forwards' means it stays in the final state after animation ends */
+}
+
+/* The short gold line before the eyebrow text */
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Main heading — uses clamp() for fluid responsive font sizing.
+   clamp(min, preferred, max) — font scales with screen width but
+   never goes below 3rem or above 5.5rem. */
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300; /* Thin weight — looks elegant at large sizes */
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.35s forwards; /* Slightly delayed after the eyebrow */
+}
+
+/* The <em> tag inside h1 is styled gold instead of italic */
+h1 em {
+  font-style: normal; /* Override the default italic style */
+  color: var(--gold);
+}
+
+.hero-desc {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.8; /* Generous line height makes paragraphs easier to read */
+  max-width: 500px;
+  margin-bottom: 2.8rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.5s forwards;
+}
+
+/* Container for the two hero buttons */
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap; /* Allows buttons to stack on narrow screens instead of overflowing */
+  opacity: 0;
+  animation: fadeUp 0.9s 0.65s forwards;
+}
+
+/* Primary (filled gold) button style — used for the main call-to-action */
+.btn-primary {
+  padding: 0.9rem 2.2rem;
+  background: var(--gold);
+  color: var(--navy);         /* Dark text on gold background for good contrast */
+  border: none;
+  cursor: pointer;            /* Shows a hand cursor when hovering — signals it's clickable */
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.2s; /* Smooth hover effects */
+  text-decoration: none;      /* Removes underline (since this is an <a> tag) */
+}
+
+/* Hover state: slightly lighter gold, and lifts up 2px */
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px); /* Moves element 2px upward — subtle "lift" effect */
+}
+
+/* Outline button style — transparent with a border */
+.btn-outline {
+  padding: 0.9rem 2.2rem;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--border); /* Thin semi-transparent gold border */
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+
+/* On hover: border and text become gold, element lifts */
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* The three statistics shown in the bottom-right of the hero */
+.hero-stats {
+  position: absolute; /* Positioned relative to the #hero section */
+  right: 5vw;
+  bottom: 10vh;       /* 10% up from the bottom of the hero */
+  display: flex;
+  gap: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s forwards; /* Last thing to animate in */
+}
+
+.stat { text-align: center; }
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+
+/* ================================================================
+   SHARED SECTION STYLES
+   Styles used across multiple sections
+================================================================ */
+
+section {
+  padding: 6rem 5vw; /* Generous padding creates breathing room around content */
+}
+
+/* Small uppercase label that appears above section headings */
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* The short gold line before each section label */
+.section-label::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Section headings (h2) across the page */
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem); /* Responsive font size */
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+/* The thin horizontal lines between sections */
+.divider {
+  border: none;                      /* Remove default <hr> border */
+  border-top: 1px solid var(--border); /* Replace with our custom gold-tinted line */
+  margin: 0;
+}
+
+
+/* ================================================================
+   ABOUT SECTION
+================================================================ */
+
+#about { background: var(--deep); } /* Slightly different dark shade to create contrast */
+
+/* Two-column grid layout for the about section */
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two equal-width columns (1fr = 1 fraction of space) */
+  gap: 5rem;                       /* Space between the two columns */
+  align-items: center;             /* Vertically centres both columns */
+}
+
+/* Text content in the left column */
+.about-text p {
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.9;
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Right column — a container for the two overlapping decorative cards */
+.about-visual {
+  position: relative; /* Lets the children use absolute positioning
+                          to overlap each other */
+  height: 380px;      /* Fixed height for the overlapping card effect */
+}
+
+/* Base styles shared by both about cards */
+.about-card {
+  position: absolute;  /* Positioned relative to .about-visual */
+  background: rgba(255,255,255,0.03); /* Very subtle white tint */
+  border: 1px solid var(--border);
+  padding: 2rem;
+}
+
+/* Card 1 — positioned in the top-left, offset from card 2 */
+.about-card.c1 {
+  top: 0;
+  left: 0;
+  right: 4rem;   /* Doesn't stretch fully right — creates the offset */
+  bottom: 4rem;  /* Doesn't stretch fully down — creates the offset */
+}
+
+/* Card 2 — positioned in the bottom-right, overlapping card 1 */
+.about-card.c2 {
+  top: 4rem;    /* Starts 4rem from the top — overlaps card 1 */
+  left: 4rem;   /* Starts 4rem from the left — overlaps card 1 */
+  right: 0;
+  bottom: 0;
+  background: rgba(201,168,76,0.05); /* Slightly gold-tinted to distinguish from card 1 */
+}
+
+.about-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+.about-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.about-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+
+/* ================================================================
+   TEAM SECTION
+================================================================ */
+
+#team { background: var(--navy); }
+
+/* Auto-filling responsive grid for team cards.
+   auto-fit: fills available space with as many columns as fit.
+   minmax(300px, 1fr): each column is at least 300px, but can grow.
+   This means: on wide screens you get 2 columns, on narrow screens 1. */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.team-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  display: flex;       /* Avatar and text side by side */
+  gap: 1.5rem;
+  /* Smooth transition for hover effects */
+  transition: border-color 0.3s, background 0.3s;
+  cursor: default; /* Shows default arrow cursor — this card isn't clickable */
+}
+
+/* When hovering over a team card, the border becomes gold */
+.team-card:hover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.04); /* Subtle gold tint on hover */
+}
+
+/* The circular avatar placeholder */
+.team-avatar {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0; /* Prevents it from shrinking if the card is narrow */
+  background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem; /* Large emoji icon */
+}
+
+.team-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+
+/* The job title under the name */
+.team-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+.team-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+
+/* ================================================================
+   GOVERNANCE SECTION
+================================================================ */
+
+#governance {
+  background: var(--deep);
+  position: relative; /* Enables absolute positioning of children if needed */
+  overflow: hidden;   /* Clips any decorative elements that go outside this section */
+}
+
+/* The highlighted pull quote block */
+.governance-quote {
+  margin: 3rem 0;
+  padding: 3rem 3.5rem;
+  border-left: 3px solid var(--gold); /* Thick gold bar on the left side */
+  background: rgba(201,168,76,0.04);
+  position: relative; /* Needed to position the decorative quote mark */
+}
+
+/* A huge decorative quotation mark behind the quote text.
+   This is a pseudo-element — no HTML needed, CSS creates it. */
+.governance-quote::before {
+  content: '"';                          /* The large opening quote character */
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;                       /* Very large — purely decorative */
+  color: rgba(201,168,76,0.1);           /* Very faint gold */
+  position: absolute;
+  top: -1rem;
+  left: 1rem;
+  line-height: 1;
+  pointer-events: none; /* Ensures the huge quote mark doesn't block mouse clicks */
+}
+
+.governance-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.6;
+  font-style: italic;
+  position: relative; /* Sits above the decorative quote mark (z-index stacking) */
+  z-index: 1;
+}
+
+
+/* ================================================================
+   FOCUS AREAS SECTION
+================================================================ */
+
+#focus { background: var(--navy); }
+
+/* Three-column grid with thin divider lines between cards.
+   The trick: set background to the border colour, then each card
+   has its own background — the gaps between cards show the border colour,
+   creating the illusion of lines between cards. */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Always 3 equal columns */
+  gap: 1px;           /* Tiny 1px gap shows the gold border colour through */
+  margin-top: 3rem;
+  background: var(--border); /* The "border" between cards is actually the grid background */
+  border: 1px solid var(--border); /* Outer border around the whole grid */
+}
+
+.focus-card {
+  background: var(--navy); /* Each card covers the grid background (creating the borders) */
+  padding: 2.5rem 2rem;
+  transition: background 0.3s;
+}
+
+/* Subtle gold tint on hover */
+.focus-card:hover { background: rgba(201,168,76,0.04); }
+
+.focus-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+
+.focus-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+/* The bullet list inside each focus card */
+.focus-card ul { list-style: none; } /* Remove default bullet points */
+
+.focus-card ul li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  padding: 0.3rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Custom bullet — a gold dash instead of a standard bullet point */
+.focus-card ul li::before {
+  content: '—';         /* Em dash used as a stylish bullet */
+  color: var(--gold);
+  font-size: 0.7rem;
+  flex-shrink: 0;       /* Prevents the dash from shrinking */
+}
+
+
+/* ================================================================
+   CONTACT SECTION
+================================================================ */
+
+#contact { background: var(--deep); }
+
+/* Two-column layout: contact details | contact form */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  margin-top: 3rem;
+}
+
+.contact-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+
+/* Stack the three contact items (phone, email, address) vertically */
+.contact-items {
+  display: flex;
+  flex-direction: column; /* Stack children vertically */
+  gap: 1.2rem;
+}
+
+/* Each individual contact detail row (icon + text) */
+.contact-item {
+  display: flex;
+  align-items: flex-start; /* Aligns icon to the top of the text block */
+  gap: 1rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.2s;
+}
+
+.contact-item:hover { border-color: var(--gold); }
+
+.contact-item-icon { font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0; }
+
+.contact-item-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+/* The bold label ("Phone", "Email", "Address") inside each contact item */
+.contact-item-text strong {
+  color: var(--cream);
+  display: block;       /* Puts it on its own line above the detail */
+  margin-bottom: 0.2rem;
+}
+
+/* The contact form — stacks its children vertically */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Each label + input pair */
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.form-group label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Shared styles for both <input> and <textarea> elements */
+.form-group input,
+.form-group textarea {
+  background: rgba(255,255,255,0.03); /* Very subtle light background */
+  border: 1px solid var(--border);
+  padding: 0.85rem 1rem;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif; /* Match the rest of the page */
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+  outline: none;  /* Removes the default browser focus ring (we style our own) */
+  resize: none;   /* Prevents the textarea from being manually resized by the user */
+}
+
+/* When a field is focused (clicked into), show a gold border */
+.form-group input:focus,
+.form-group textarea:focus { border-color: var(--gold); }
+
+/* Style the placeholder hint text inside fields */
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(138,155,181,0.5); } /* Faded blue-grey */
+
+/* The send button — pushed to the left (not full width) */
+.contact-form .btn-primary { align-self: flex-start; cursor: pointer; }
+
+
+/* ================================================================
+   FOOTER
+================================================================ */
+
+footer {
+  background: #060f1c;      /* Even darker than the navy — creates a definite end */
+  padding: 2rem 5vw;
+  display: flex;
+  justify-content: space-between; /* Copyright left, links right */
+  align-items: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer-copy { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+.footer-links { display: flex; gap: 1.5rem; }
+
+.footer-links a {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+
+/* ================================================================
+   ANIMATIONS
+================================================================ */
+
+/* The fadeUp keyframe animation.
+   @keyframes defines a reusable animation by specifying
+   what properties look like at the start (from) and end (to).
+   Elements move from invisible + shifted down → visible + in position. */
+@keyframes fadeUp {
+  from {
+    opacity: 0;              /* Invisible at start */
+    transform: translateY(24px); /* 24px below final position */
+  }
+  to {
+    opacity: 1;              /* Fully visible at end */
+    transform: translateY(0); /* In its natural position */
+  }
+}
+
+/* The "reveal" class is added to elements that should animate into
+   view as the user scrolls. JavaScript watches for these elements
+   and adds the "visible" class when they enter the viewport. */
+.reveal {
+  opacity: 0;               /* Hidden by default */
+  transform: translateY(30px); /* Slightly below its final position */
+  transition: opacity 0.7s, transform 0.7s; /* Smooth transition over 0.7 seconds */
+}
+
+/* When JavaScript adds the "visible" class, the element
+   transitions to its natural position and becomes fully visible */
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ================================================================
+   RESPONSIVE DESIGN (Media Queries)
+   ================================================================
+   Media queries apply styles only when certain conditions are met,
+   like the screen being narrower than a certain width.
+   This makes the layout adapt to different screen sizes.
+================================================================ */
+
+/* For screens narrower than 900px (tablets and some phones) */
+@media (max-width: 900px) {
+  /* Stack two-column layouts into a single column */
+  .about-inner, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+  /* Shorter card area (less dramatic overlap effect) */
+  .about-visual { height: 260px; }
+
+  /* Stack focus cards vertically */
+  .focus-grid { grid-template-columns: 1fr; }
+
+  /* Move stats below the hero content instead of floating over it */
+  .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+
+  /* Stack the hero content vertically at the bottom */
+  #hero { flex-direction: column; justify-content: flex-end; padding-bottom: 4rem; }
+
+  /* Reduce gap between nav links */
+  nav ul { gap: 1.2rem; }
+}
+
+/* For screens narrower than 600px (most phones) */
+@media (max-width: 600px) {
+  /* Hide the navigation links — on mobile you'd typically replace
+     these with a hamburger menu (not implemented here for simplicity) */
+  nav ul { display: none; }
+
+  /* Reduce the h1 font size so it doesn't overflow on small screens */
+  h1 { font-size: 2.8rem; }
+}
